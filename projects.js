@@ -25,6 +25,7 @@ window.PROJECTS_DATA = [
     visibility: "public",
     featured: true,
     icon: "🏯",
+    logo: "assets/logos/yuanlin.svg",
     summary: "為員林至賢宮（北極玄天上帝・無極瑤池金母）打造現代化響應式官方網站，結合傳統宮廟視覺與流暢的現代網頁體驗。",
     highlights: [
       "使用 Vite + React + TypeScript 建置高效能靜態 SPA",
@@ -45,6 +46,7 @@ window.PROJECTS_DATA = [
     visibility: "public",
     featured: true,
     icon: "📈",
+    logo: "assets/logos/stock-api.svg",
     summary: "整合技術指標與 AI 輔助預測的台股盤後分析系統，協助快速判讀短線趨勢與支撐壓力區間。",
     highlights: [
       "支援 MACD、布林通道、費波那契等多元技術指標分析",
@@ -65,6 +67,7 @@ window.PROJECTS_DATA = [
     visibility: "public",
     featured: true,
     icon: "🌿",
+    logo: "assets/logos/pokopia.png",
     summary: "整合寶可夢棲息地、體素（Voxel）3D 資料與 190 項人形紀錄的綜合管理系統，支援離線打包與雲端同步。",
     highlights: [
       "收錄大量體素模型資料與本地 WebP 實景截圖庫",
@@ -85,6 +88,7 @@ window.PROJECTS_DATA = [
     visibility: "public",
     featured: false,
     icon: "⚔️",
+    logo: "assets/logos/mhn-tracker.png",
     summary: "Monster Hunter Now 武器、防具與技能資料查詢及追蹤網頁，協助快速配裝與比對數值。",
     highlights: [
       "純靜態高效率前端架構，秒開即用",
@@ -105,6 +109,7 @@ window.PROJECTS_DATA = [
     visibility: "public",
     featured: false,
     icon: "📷",
+    logo: "assets/logos/picture.png",
     summary: "專為攝影工作流設計的 RAW 檔批量轉檔與照片整理工具，完整保留原始 EXIF 拍攝資訊。",
     highlights: [
       "Python 引擎處理相機 RAW 檔轉檔並保留 EXIF 中繼資料",
@@ -125,6 +130,7 @@ window.PROJECTS_DATA = [
     visibility: "internal",
     featured: true,
     icon: "🎙️",
+    logo: "assets/logos/gmi.svg",
     summary: "將長篇會議錄音自動轉為逐字稿，並由 Gemini AI 萃取出結構化會議重點與待辦事項。",
     highlights: [
       "本地 FastAPI + faster_whisper 高精度離線語音轉錄",
@@ -145,6 +151,7 @@ window.PROJECTS_DATA = [
     visibility: "internal",
     featured: true,
     icon: "🤖",
+    logo: "assets/logos/fae-ai.png",
     summary: "面向工程支援團隊的 RAG 知識庫問答系統，結合本地向量資料庫與多模型推理提供即時技術查詢。",
     highlights: [
       "React + Vite 現代化對話介面與筆記／分享功能",
@@ -185,6 +192,7 @@ window.PROJECTS_DATA = [
     visibility: "private",
     featured: false,
     icon: "🐶",
+    logo: "assets/logos/accountbook.png",
     summary: "專為夫妻日常打造的共同記帳、分攤結算與雙裝置即時推播行事曆應用。",
     highlights: [
       "支援共同消費分攤計算與月度收支視覺化統計",
@@ -206,6 +214,7 @@ window.PROJECTS_DATA = [
     visibility: "private",
     featured: false,
     icon: "💍",
+    logo: "assets/logos/wedding-dress.png",
     summary: "為婚紗攝影面談打造的專屬互動企劃網站，整合禮服款式、拍攝風格靈感與雲端同步功能。",
     highlights: [
       "結構化呈現多套造型、場地與色調參考提案",

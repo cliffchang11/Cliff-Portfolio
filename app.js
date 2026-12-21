@@ -203,6 +203,13 @@
     return "";
   }
 
+  function renderIconHtml(project) {
+    if (project.logo) {
+      return `<img class="logo-img" src="${escapeHtml(project.logo)}" alt="${escapeHtml(project.title)} logo" loading="lazy" />`;
+    }
+    return escapeHtml(project.icon || "📁");
+  }
+
   function getFilteredProjects() {
     const q = state.query.trim().toLowerCase();
     return projects.filter((p) => {
@@ -259,7 +266,7 @@
           <article class="project-card" data-project-id="${escapeHtml(p.id)}" tabindex="0">
             <div>
               <div class="card-top">
-                <div class="card-icon">${escapeHtml(p.icon || "📁")}</div>
+                <div class="card-icon">${renderIconHtml(p)}</div>
                 <div class="card-badges">
                   ${getProtectionBadgeHtml(p)}
                   ${getStatusBadgeHtml(p)}
@@ -287,7 +294,7 @@
     if (!project) return;
     state.activeProjectId = projectId;
 
-    els.modalIcon.textContent = project.icon || "📁";
+    els.modalIcon.innerHTML = renderIconHtml(project);
     els.modalBadges.innerHTML = `
       <span class="badge badge-repo">${escapeHtml(project.categoryLabel)}</span>
       ${getProtectionBadgeHtml(project)}

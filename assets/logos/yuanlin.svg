@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect x="2" y="2" width="60" height="60" rx="9" fill="#7D1E16" stroke="#E8C476" stroke-width="2.5" />
+  <rect x="6" y="6" width="52" height="52" rx="6" fill="none" stroke="#C6923A" stroke-width="1" opacity="0.85" />
+  <g stroke="#F5DDA6" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- 左側古篆「至」 -->
+    <path d="M12 16 H27" />
+    <path d="M19.5 16 V19 L14 27 H25 L19.5 19" />
+    <path d="M14 35 H25" />
+    <path d="M19.5 27 V46" />
+    <path d="M11.5 46 H27.5" />
+    <!-- 右側古篆「賢」 -->
+    <path d="M33 16 V29" />
+    <path d="M33 16 H40" />
+    <path d="M33 20 H39 V25 H33" />
+    <path d="M33 29 H40" />
+    <path d="M36.5 16 V20" />
+    <path d="M36.5 25 V29" />
+    <path d="M43 17 H51 L43 29" />
+    <path d="M44 21 L52 29" />
+    <rect x="36" y="33" width="13" height="11" rx="1" />
+    <path d="M36 36.8 H49" />
+    <path d="M36 40.4 H49" />
+    <path d="M39 44 L35 49" />
+    <path d="M46 44 L50 49" />
+  </g>
+</svg>
+

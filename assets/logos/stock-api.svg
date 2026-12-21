@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+    <!-- 簡化後的加粗雷達環 -->
+    <circle cx="60" cy="60" r="48" fill="none" stroke="#84cc16" stroke-width="12"/>
+    <!-- 加粗的十字準星 (透明度降低以突顯趨勢線) -->
+    <line x1="12" y1="60" x2="108" y2="60" stroke="#84cc16" stroke-width="6" opacity="0.4"/>
+    <line x1="60" y1="12" x2="60" y2="108" stroke="#84cc16" stroke-width="6" opacity="0.4"/>
+    
+    <!-- 加粗趨勢線 (極高辨識度) -->
+    <polyline points="25 85 48 60 62 72 95 35" fill="none" stroke="#7c3aed" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    
+    <!-- 放大後的紅色噴發點 -->
+    <circle cx="95" cy="35" r="12" fill="#ef4444"/>
+    
+    <!-- 核心節點 (放大) -->
+    <circle cx="48" cy="60" r="8" fill="#3b82f6"/>
+    <circle cx="62" cy="72" r="8" fill="#bef264"/>
+</svg>
