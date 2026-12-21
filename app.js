@@ -23,6 +23,10 @@
     statMode: document.getElementById("statMode"),
     filterTabs: document.getElementById("filterTabs"),
     searchInput: document.getElementById("searchInput"),
+    featuredSection: document.getElementById("featuredSection"),
+    featuredGrid: document.getElementById("featuredGrid"),
+    archiveTitle: document.getElementById("archiveTitle"),
+    archiveCount: document.getElementById("archiveCount"),
     projectsGrid: document.getElementById("projectsGrid"),
     emptyState: document.getElementById("emptyState"),
     unlockBtn: document.getElementById("unlockBtn"),
@@ -57,7 +61,6 @@
       .replace(/'/g, "&#39;");
   }
 
-  // Pure-JS SHA-256 fallback when crypto.subtle is unavailable (e.g. non-HTTPS localhost/file)
   function sha256Fallback(ascii) {
     function rightRotate(value, amount) {
       return (value >>> amount) | (value << (32 - amount));
@@ -155,15 +158,15 @@
     if (state.unlocked) {
       els.unlockBtn.classList.add("unlocked");
       els.unlockIcon.textContent = "🔓";
-      els.unlockLabel.textContent = "已解鎖（點此鎖定）";
+      els.unlockLabel.textContent = "已解鎖";
       els.statMode.textContent = "本人";
-      els.footerModeHint.textContent = "目前為本人模式：已顯示所有專案直連網址（關閉分頁自動鎖定）";
+      els.footerModeHint.textContent = "本人模式：已顯示所有專案直連網址（關閉分頁自動鎖定）";
     } else {
       els.unlockBtn.classList.remove("unlocked");
       els.unlockIcon.textContent = "🔒";
       els.unlockLabel.textContent = "訪客模式";
       els.statMode.textContent = "訪客";
-      els.footerModeHint.textContent = "目前為訪客模式：私人與內部系統連結已隱藏";
+      els.footerModeHint.textContent = "訪客模式：私人與內部系統連結已隱藏";
     }
   }
 
@@ -187,6 +190,23 @@
       .join("");
   }
 
+  function renderIconHtml(project) {
+    if (project.logo) {
+      return `<img class="logo-img" src="${escapeHtml(project.logo)}" alt="${escapeHtml(project.title)} logo" loading="lazy" />`;
+    }
+    return escapeHtml(project.icon || "📁");
+  }
+
+  function getStatusDotHtml(project) {
+    if (project.status === "Live") {
+      return `<span class="status-dot"><span class="dot dot-live"></span>Live</span>`;
+    }
+    if (project.status === "Hybrid") {
+      return `<span class="status-dot"><span class="dot dot-hybrid"></span>Hybrid</span>`;
+    }
+    return `<span class="status-dot"><span class="dot"></span>Repo</span>`;
+  }
+
   function getStatusBadgeHtml(project) {
     if (project.status === "Live") return `<span class="badge badge-live">Live</span>`;
     if (project.status === "Hybrid") return `<span class="badge badge-hybrid">Vercel + Tunnel</span>`;
@@ -203,11 +223,69 @@
     return "";
   }
 
-  function renderIconHtml(project) {
-    if (project.logo) {
-      return `<img class="logo-img" src="${escapeHtml(project.logo)}" alt="${escapeHtml(project.title)} logo" loading="lazy" />`;
-    }
-    return escapeHtml(project.icon || "📁");
+  function renderFeaturedCard(p) {
+    const allowed = canAccessLinks(p);
+    const directUrl = allowed ? (p.liveUrl || p.repoUrl) : null;
+    const visitHtml = directUrl
+      ? `<a class="quick-visit" href="${escapeHtml(directUrl)}" target="_blank" rel="noopener noreferrer" title="直接開啟" aria-label="開啟 ${escapeHtml(p.title)}">↗</a>`
+      : "";
+    const techHtml = (p.tech || [])
+      .slice(0, 3)
+      .map((t) => `<span class="tech-pill">${escapeHtml(t)}</span>`)
+      .join("");
+
+    return `
+      <article class="featured-card" data-project-id="${escapeHtml(p.id)}" tabindex="0">
+        <div>
+          <div class="featured-top">
+            <div class="featured-id">
+              <div class="card-logo">${renderIconHtml(p)}</div>
+              <div>
+                <h3 class="featured-title">${escapeHtml(p.title)}</h3>
+                <span class="section-sub">${escapeHtml(p.categoryLabel)}</span>
+              </div>
+            </div>
+            <div class="featured-meta">
+              ${getStatusDotHtml(p)}
+              ${visitHtml}
+            </div>
+          </div>
+          <p class="featured-summary">${escapeHtml(p.summary)}</p>
+        </div>
+        <div class="featured-tech">${techHtml}</div>
+      </article>
+    `;
+  }
+
+  function renderArchiveRow(p) {
+    const allowed = canAccessLinks(p);
+    const directUrl = allowed ? (p.liveUrl || p.repoUrl) : null;
+    const lockHtml =
+      p.visibility !== "public" && !state.unlocked
+        ? `<span class="lock-tag">${p.visibility === "private" ? "Private" : "Internal"}</span>`
+        : "";
+    const visitHtml = directUrl
+      ? `<a class="quick-visit" href="${escapeHtml(directUrl)}" target="_blank" rel="noopener noreferrer" title="直接開啟" aria-label="開啟 ${escapeHtml(p.title)}">↗</a>`
+      : "";
+
+    return `
+      <article class="archive-row" data-project-id="${escapeHtml(p.id)}" tabindex="0">
+        <div class="row-left">
+          <div class="row-logo">${renderIconHtml(p)}</div>
+          <div class="row-text">
+            <div class="row-title-line">
+              <h3 class="row-title">${escapeHtml(p.title)}</h3>
+              ${lockHtml}
+            </div>
+            <p class="row-desc">${escapeHtml(p.summary)}</p>
+          </div>
+        </div>
+        <div class="row-right">
+          ${getStatusDotHtml(p)}
+          ${visitHtml}
+        </div>
+      </article>
+    `;
   }
 
   function getFilteredProjects() {
@@ -231,7 +309,27 @@
   }
 
   function renderProjects() {
+    const isDefaultAll = state.category === "all" && state.query.trim() === "";
     const list = getFilteredProjects();
+
+    if (isDefaultAll) {
+      const featured = projects.filter((p) => p.featured);
+      const others = projects.filter((p) => !p.featured);
+      els.featuredSection.classList.remove("hidden");
+      els.featuredGrid.innerHTML = featured.map(renderFeaturedCard).join("");
+      els.archiveTitle.textContent = "更多專案與工具索引";
+      els.archiveCount.textContent = `${others.length} items`;
+      els.projectsGrid.innerHTML = others.map(renderArchiveRow).join("");
+      els.emptyState.classList.add("hidden");
+      return;
+    }
+
+    els.featuredSection.classList.add("hidden");
+    els.featuredGrid.innerHTML = "";
+    const activeCat = (config.categories || []).find((c) => c.id === state.category);
+    els.archiveTitle.textContent = activeCat ? activeCat.label : "搜尋結果";
+    els.archiveCount.textContent = `${list.length} items`;
+
     if (list.length === 0) {
       els.projectsGrid.innerHTML = "";
       els.emptyState.classList.remove("hidden");
@@ -239,54 +337,7 @@
     }
 
     els.emptyState.classList.add("hidden");
-    els.projectsGrid.innerHTML = list
-      .map((p) => {
-        const allowed = canAccessLinks(p);
-        let actionsHtml = "";
-        if (allowed) {
-          const links = [];
-          if (p.liveUrl) {
-            links.push(`<a class="btn-link btn-link-primary" href="${escapeHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer">開啟網站 ↗</a>`);
-          }
-          if (p.repoUrl) {
-            links.push(`<a class="btn-link btn-link-ghost" href="${escapeHtml(p.repoUrl)}" target="_blank" rel="noopener noreferrer">GitHub</a>`);
-          }
-          actionsHtml = `<div class="action-links">${links.join("")}</div>`;
-        } else {
-          const hint = p.visibility === "private" ? "🔒 私人專案（解鎖後可見）" : "🔒 內部系統（解鎖後可見）";
-          actionsHtml = `<span class="protected-hint">${hint}</span>`;
-        }
-
-        const techHtml = (p.tech || [])
-          .slice(0, 4)
-          .map((t) => `<span class="tech-tag">${escapeHtml(t)}</span>`)
-          .join("");
-
-        return `
-          <article class="project-card" data-project-id="${escapeHtml(p.id)}" tabindex="0">
-            <div>
-              <div class="card-top">
-                <div class="card-icon">${renderIconHtml(p)}</div>
-                <div class="card-badges">
-                  ${getProtectionBadgeHtml(p)}
-                  ${getStatusBadgeHtml(p)}
-                </div>
-              </div>
-              <h2 class="card-title">${escapeHtml(p.title)}</h2>
-              <div class="card-subtitle">${escapeHtml(p.subtitle)}</div>
-              <p class="card-summary">${escapeHtml(p.summary)}</p>
-            </div>
-            <div>
-              <div class="tech-list">${techHtml}</div>
-              <div class="card-actions">
-                ${actionsHtml}
-                <span class="detail-hint">詳情 →</span>
-              </div>
-            </div>
-          </article>
-        `;
-      })
-      .join("");
+    els.projectsGrid.innerHTML = list.map(renderArchiveRow).join("");
   }
 
   function openDetailModal(projectId) {
@@ -307,16 +358,13 @@
       .map((item) => `<li>${escapeHtml(item)}</li>`)
       .join("");
     els.modalTech.innerHTML = (project.tech || [])
-      .map((t) => `<span class="tech-tag">${escapeHtml(t)}</span>`)
+      .map((t) => `<span class="tech-pill">${escapeHtml(t)}</span>`)
       .join("");
 
     if (canAccessLinks(project)) {
       const buttons = [];
       if (project.liveUrl) {
         buttons.push(`<a class="btn-link btn-link-primary" href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener noreferrer">前往線上網站 ↗</a>`);
-      }
-      if (project.extraUrl) {
-        buttons.push(`<a class="btn-link btn-link-ghost" href="${escapeHtml(project.extraUrl)}" target="_blank" rel="noopener noreferrer">公開版連結 ↗</a>`);
       }
       if (project.repoUrl) {
         buttons.push(`<a class="btn-link btn-link-ghost" href="${escapeHtml(project.repoUrl)}" target="_blank" rel="noopener noreferrer">檢視 GitHub 原始碼</a>`);
@@ -355,6 +403,21 @@
     els.unlockModal.classList.add("hidden");
   }
 
+  function handleCardClick(e) {
+    if (e.target.closest("a")) return;
+    const card = e.target.closest("[data-project-id]");
+    if (!card) return;
+    openDetailModal(card.dataset.projectId);
+  }
+
+  function handleCardKeydown(e) {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const card = e.target.closest("[data-project-id]");
+    if (!card) return;
+    e.preventDefault();
+    openDetailModal(card.dataset.projectId);
+  }
+
   function bindEvents() {
     els.themeBtn.addEventListener("click", () => {
       applyTheme(state.theme === "dark" ? "light" : "dark");
@@ -384,20 +447,10 @@
       renderProjects();
     });
 
-    els.projectsGrid.addEventListener("click", (e) => {
-      if (e.target.closest("a")) return;
-      const card = e.target.closest(".project-card");
-      if (!card) return;
-      openDetailModal(card.dataset.projectId);
-    });
-
-    els.projectsGrid.addEventListener("keydown", (e) => {
-      if (e.key !== "Enter" && e.key !== " ") return;
-      const card = e.target.closest(".project-card");
-      if (!card) return;
-      e.preventDefault();
-      openDetailModal(card.dataset.projectId);
-    });
+    els.featuredGrid.addEventListener("click", handleCardClick);
+    els.featuredGrid.addEventListener("keydown", handleCardKeydown);
+    els.projectsGrid.addEventListener("click", handleCardClick);
+    els.projectsGrid.addEventListener("keydown", handleCardKeydown);
 
     els.closeDetailModal.addEventListener("click", closeDetailModal);
     els.detailModal.addEventListener("click", (e) => {

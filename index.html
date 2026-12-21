@@ -3,22 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cliff Chang — 個人作品集與專案總覽</title>
+  <title>Cliff Chang — 個人作品集與系統架構索引</title>
   <meta name="description" content="Cliff Chang 的開發作品集：涵蓋全端網頁、AI 工作流、企業系統、自動化腳本與工具應用。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
-  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
-
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="#" class="brand">
-        <span class="brand-dot"></span>
-        <span class="brand-name">Cliff.dev</span>
+        <span class="brand-mark">C</span>
+        <span class="brand-name">Cliff Chang</span>
       </a>
       <div class="topbar-actions">
         <button id="unlockBtn" class="btn-pill" type="button" aria-label="切換本人解鎖模式">
@@ -34,27 +31,31 @@
 
   <main class="container">
     <section class="hero">
-      <div class="hero-badge">PORTFOLIO &amp; PROJECT HUB</div>
-      <h1 id="heroTitle" class="hero-title">Cliff Chang</h1>
-      <p id="heroTagline" class="hero-tagline"></p>
-      <p id="heroBio" class="hero-bio"></p>
-
-      <div class="stats-grid" id="statsGrid">
-        <div class="stat-card">
-          <span class="stat-value" id="statTotal">0</span>
-          <span class="stat-label">收錄作品</span>
+      <div class="hero-main">
+        <p class="hero-eyebrow">SELECTED WORKS &amp; ENGINEERING ARCHIVE</p>
+        <h1 id="heroTitle" class="hero-title">Cliff Chang</h1>
+        <p id="heroTagline" class="hero-tagline"></p>
+        <p id="heroBio" class="hero-bio"></p>
+      </div>
+      <div class="hero-metrics">
+        <div class="metric-item">
+          <span class="metric-num" id="statTotal">0</span>
+          <span class="metric-label">Projects</span>
         </div>
-        <div class="stat-card">
-          <span class="stat-value" id="statLive">0</span>
-          <span class="stat-label">已上線網站</span>
+        <span class="metric-sep">/</span>
+        <div class="metric-item">
+          <span class="metric-num" id="statLive">0</span>
+          <span class="metric-label">Live Sites</span>
         </div>
-        <div class="stat-card">
-          <span class="stat-value" id="statCategories">0</span>
-          <span class="stat-label">涵蓋領域</span>
+        <span class="metric-sep">/</span>
+        <div class="metric-item">
+          <span class="metric-num" id="statCategories">0</span>
+          <span class="metric-label">Domains</span>
         </div>
-        <div class="stat-card">
-          <span class="stat-value" id="statMode">訪客</span>
-          <span class="stat-label">目前瀏覽權限</span>
+        <span class="metric-sep">/</span>
+        <div class="metric-item">
+          <span class="metric-num" id="statMode">訪客</span>
+          <span class="metric-label">Access</span>
         </div>
       </div>
     </section>
@@ -66,14 +67,28 @@
         <input
           id="searchInput"
           type="search"
-          placeholder="搜尋作品名稱、技術標籤（例如 React, Python, Firebase）..."
+          placeholder="搜尋專案或技術（React, Python, Firebase...）"
           autocomplete="off"
         />
       </div>
     </section>
 
-    <section class="projects-section">
-      <div id="projectsGrid" class="projects-grid"></div>
+    <!-- Featured Showcase (shown in All + empty query) -->
+    <section id="featuredSection" class="showcase-section">
+      <div class="section-header">
+        <h2 class="section-title">精選代表作</h2>
+        <span class="section-sub">Featured Builds</span>
+      </div>
+      <div id="featuredGrid" class="featured-grid"></div>
+    </section>
+
+    <!-- Archive / Filtered Projects List -->
+    <section class="archive-section">
+      <div class="section-header">
+        <h2 id="archiveTitle" class="section-title">全部專案索引</h2>
+        <span id="archiveCount" class="section-sub"></span>
+      </div>
+      <div id="projectsGrid" class="archive-list"></div>
       <div id="emptyState" class="empty-state hidden">
         <p class="empty-title">找不到符合條件的作品</p>
         <p class="empty-desc">試試看清除搜尋關鍵字或切換其他分類。</p>
@@ -83,7 +98,7 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span>© 2026 Cliff Chang · Built with Vanilla HTML/CSS/JS &amp; Hosted on Vercel</span>
+      <span>© 2026 Cliff Chang</span>
       <span id="footerModeHint" class="footer-hint">目前為訪客模式：私人與內部系統連結已隱藏</span>
     </div>
   </footer>
