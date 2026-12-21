@@ -16,25 +16,25 @@ window.PORTFOLIO_CONFIG = {
 
 window.PROJECTS_DATA = [
   {
-    id: "yuanlin-zhixian-temple",
-    title: "員林至賢宮官網",
-    subtitle: "地方文化宮廟數位形象網站",
+    id: "ourdays-public",
+    title: "OurDays 小日子記帳本（公開版）",
+    subtitle: "OurDays Public Accountbook",
     category: "life",
     categoryLabel: "生活與文化",
     status: "Live",
     visibility: "public",
     featured: true,
-    icon: "🏯",
-    logo: "assets/logos/yuanlin.svg",
-    summary: "為員林至賢宮（北極玄天上帝・無極瑤池金母）打造現代化響應式官方網站，結合傳統宮廟視覺與流暢的現代網頁體驗。",
+    icon: "🦫",
+    logo: "assets/logos/ourdays-public.png",
+    summary: "開放一般使用者體驗的共同記帳、分攤結算與生活行事曆應用（Firebase 雲端同步與獨立公開版架構）。",
     highlights: [
-      "使用 Vite + React + TypeScript 建置高效能靜態 SPA",
-      "自訂廟宇主視覺裁切與向量 SVG 徽章設計",
-      "整合 Vercel 自動化部署與自訂路由"
+      "支援多帳本共同消費分攤計算與月度收支統計",
+      "整合 Firebase Firestore 即時資料同步",
+      "PWA 支援手機加入主畫面與離線快取"
     ],
-    tech: ["React", "TypeScript", "Vite", "Vercel"],
-    liveUrl: "https://yuanlin-zhixian-temple.vercel.app/",
-    repoUrl: "https://github.com/cliffchang11/yuanlin-zhixian-temple"
+    tech: ["JavaScript", "Firebase", "PWA", "Vercel"],
+    liveUrl: "https://ourdays-accountbook.vercel.app/",
+    repoUrl: "https://github.com/cliffchang11/ourdays-accountbook"
   },
   {
     id: "stock-api",
@@ -183,25 +183,25 @@ window.PROJECTS_DATA = [
     repoUrl: "https://github.com/cliffchang11/NBD_FOTA"
   },
   {
-    id: "ourdays-public",
-    title: "OurDays 小日子記帳本（公開版）",
-    subtitle: "OurDays Public Accountbook",
+    id: "yuanlin-zhixian-temple",
+    title: "員林至賢宮官網",
+    subtitle: "地方文化宮廟數位形象網站",
     category: "life",
     categoryLabel: "生活與文化",
     status: "Live",
     visibility: "public",
     featured: true,
-    icon: "🦫",
-    logo: "assets/logos/ourdays-public.png",
-    summary: "開放一般使用者體驗的共同記帳、分攤結算與生活行事曆應用（Firebase 雲端同步與獨立公開版架構）。",
+    icon: "🏯",
+    logo: "assets/logos/yuanlin.svg",
+    summary: "為員林至賢宮（北極玄天上帝・無極瑤池金母）打造現代化響應式官方網站，結合傳統宮廟視覺與流暢的現代網頁體驗。",
     highlights: [
-      "支援多帳本共同消費分攤計算與月度收支統計",
-      "整合 Firebase Firestore 即時資料同步",
-      "PWA 支援手機加入主畫面與離線快取"
+      "使用 Vite + React + TypeScript 建置高效能靜態 SPA",
+      "自訂廟宇主視覺裁切與向量 SVG 徽章設計",
+      "整合 Vercel 自動化部署與自訂路由"
     ],
-    tech: ["JavaScript", "Firebase", "PWA", "Vercel"],
-    liveUrl: "https://ourdays-accountbook.vercel.app/",
-    repoUrl: "https://github.com/cliffchang11/ourdays-accountbook"
+    tech: ["React", "TypeScript", "Vite", "Vercel"],
+    liveUrl: "https://yuanlin-zhixian-temple.vercel.app/",
+    repoUrl: "https://github.com/cliffchang11/yuanlin-zhixian-temple"
   },
   {
     id: "accountbook",
