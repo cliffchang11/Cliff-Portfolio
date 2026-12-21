@@ -183,8 +183,29 @@ window.PROJECTS_DATA = [
     repoUrl: "https://github.com/cliffchang11/NBD_FOTA"
   },
   {
+    id: "ourdays-public",
+    title: "OurDays 小日子記帳本（公開版）",
+    subtitle: "OurDays Public Accountbook",
+    category: "life",
+    categoryLabel: "生活與文化",
+    status: "Live",
+    visibility: "public",
+    featured: true,
+    icon: "🐶",
+    logo: "assets/logos/accountbook.png",
+    summary: "開放一般使用者體驗的共同記帳、分攤結算與生活行事曆應用（Firebase 雲端同步與獨立公開版架構）。",
+    highlights: [
+      "支援多帳本共同消費分攤計算與月度收支統計",
+      "整合 Firebase Firestore 即時資料同步",
+      "PWA 支援手機加入主畫面與離線快取"
+    ],
+    tech: ["JavaScript", "Firebase", "PWA", "Vercel"],
+    liveUrl: "https://ourdays-accountbook.vercel.app/",
+    repoUrl: "https://github.com/cliffchang11/ourdays-accountbook"
+  },
+  {
     id: "accountbook",
-    title: "OurDays 小日子夫妻記帳本",
+    title: "OurDays 小日子記帳本（夫妻版）",
     subtitle: "Couple Accountbook & Calendar",
     category: "life",
     categoryLabel: "生活與文化",
@@ -193,7 +214,7 @@ window.PROJECTS_DATA = [
     featured: false,
     icon: "🐶",
     logo: "assets/logos/accountbook.png",
-    summary: "專為夫妻日常打造的共同記帳、分攤結算與雙裝置即時推播行事曆應用。",
+    summary: "專為 Cliff 與 Penny 夫妻日常打造的私密共同記帳、分攤結算與雙裝置即時推播行事曆應用。",
     highlights: [
       "支援共同消費分攤計算與月度收支視覺化統計",
       "行事曆異動即時推播通知雙方手機裝置",
@@ -201,7 +222,6 @@ window.PROJECTS_DATA = [
     ],
     tech: ["JavaScript", "Vercel API", "Web Push", "PWA"],
     liveUrl: "https://accountbook-cp.vercel.app/",
-    extraUrl: "https://ourdays-accountbook.vercel.app/",
     repoUrl: "https://github.com/cliffchang11/Accountbook"
   },
   {
