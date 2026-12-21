@@ -130,6 +130,7 @@ body {
   font-size: 0.8rem;
   font-weight: 500;
   cursor: pointer;
+  text-decoration: none;
   transition: color 0.15s, border-color 0.15s, background-color 0.15s;
 }
 
@@ -730,7 +731,24 @@ body {
 .modal-summary {
   font-size: 0.92rem;
   color: var(--text-secondary);
+  margin-bottom: 18px;
+}
+
+.modal-preview {
   margin-bottom: 20px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  aspect-ratio: 16 / 10;
+}
+
+.modal-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
 }
 
 .modal-section {

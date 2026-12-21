@@ -26,6 +26,7 @@ window.PROJECTS_DATA = [
     featured: true,
     icon: "🦫",
     logo: "assets/logos/ourdays-public.png",
+    preview: "assets/previews/ourdays-public.png",
     summary: "開放一般使用者體驗的共同記帳、分攤結算與生活行事曆應用（Firebase 雲端同步與獨立公開版架構）。",
     highlights: [
       "支援多帳本共同消費分攤計算與月度收支統計",
@@ -47,6 +48,7 @@ window.PROJECTS_DATA = [
     featured: true,
     icon: "📈",
     logo: "assets/logos/stock-api.svg",
+    preview: "assets/previews/stock-api.png",
     summary: "整合技術指標與 AI 輔助預測的台股盤後分析系統，協助快速判讀短線趨勢與支撐壓力區間。",
     highlights: [
       "支援 MACD、布林通道、費波那契等多元技術指標分析",
@@ -68,6 +70,7 @@ window.PROJECTS_DATA = [
     featured: true,
     icon: "🌿",
     logo: "assets/logos/pokopia.png",
+    preview: "assets/previews/pokopia.png",
     summary: "整合寶可夢棲息地、體素（Voxel）3D 資料與 190 項人形紀錄的綜合管理系統，支援離線打包與雲端同步。",
     highlights: [
       "收錄大量體素模型資料與本地 WebP 實景截圖庫",
@@ -89,6 +92,7 @@ window.PROJECTS_DATA = [
     featured: false,
     icon: "⚔️",
     logo: "assets/logos/mhn-tracker.png",
+    preview: "assets/previews/mhn-tracker.png",
     summary: "Monster Hunter Now 武器、防具與技能資料查詢及追蹤網頁，協助快速配裝與比對數值。",
     highlights: [
       "純靜態高效率前端架構，秒開即用",
@@ -110,6 +114,7 @@ window.PROJECTS_DATA = [
     featured: false,
     icon: "📷",
     logo: "assets/logos/picture.png",
+    preview: "assets/previews/picture.png",
     summary: "專為攝影工作流設計的 RAW 檔批量轉檔與照片整理工具，完整保留原始 EXIF 拍攝資訊。",
     highlights: [
       "Python 引擎處理相機 RAW 檔轉檔並保留 EXIF 中繼資料",
@@ -193,6 +198,7 @@ window.PROJECTS_DATA = [
     featured: true,
     icon: "🏯",
     logo: "assets/logos/yuanlin.svg",
+    preview: "assets/previews/yuanlin.png",
     summary: "為員林至賢宮（北極玄天上帝・無極瑤池金母）打造現代化響應式官方網站，結合傳統宮廟視覺與流暢的現代網頁體驗。",
     highlights: [
       "使用 Vite + React + TypeScript 建置高效能靜態 SPA",

@@ -42,6 +42,8 @@
     modalTitle: document.getElementById("modalTitle"),
     modalSubtitle: document.getElementById("modalSubtitle"),
     modalSummary: document.getElementById("modalSummary"),
+    modalPreviewWrap: document.getElementById("modalPreviewWrap"),
+    modalPreviewImg: document.getElementById("modalPreviewImg"),
     modalHighlights: document.getElementById("modalHighlights"),
     modalTech: document.getElementById("modalTech"),
     modalActions: document.getElementById("modalActions"),
@@ -158,15 +160,15 @@
     if (state.unlocked) {
       els.unlockBtn.classList.add("unlocked");
       els.unlockIcon.textContent = "🔓";
-      els.unlockLabel.textContent = "已解鎖";
-      els.statMode.textContent = "本人";
-      els.footerModeHint.textContent = "本人模式：已顯示所有專案直連網址（關閉分頁自動鎖定）";
+      els.unlockLabel.textContent = "Owner";
+      els.statMode.textContent = "Owner";
+      els.footerModeHint.textContent = "Owner Mode: All private and internal links unlocked (tab-scoped)";
     } else {
       els.unlockBtn.classList.remove("unlocked");
       els.unlockIcon.textContent = "🔒";
-      els.unlockLabel.textContent = "訪客模式";
-      els.statMode.textContent = "訪客";
-      els.footerModeHint.textContent = "訪客模式：私人與內部系統連結已隱藏";
+      els.unlockLabel.textContent = "Guest";
+      els.statMode.textContent = "Guest";
+      els.footerModeHint.textContent = "Guest Mode: Private & internal system links are hidden";
     }
   }
 
@@ -354,6 +356,14 @@
     els.modalTitle.textContent = project.title;
     els.modalSubtitle.textContent = project.subtitle;
     els.modalSummary.textContent = project.summary;
+    if (project.preview && canAccessLinks(project)) {
+      els.modalPreviewImg.src = project.preview;
+      els.modalPreviewImg.alt = `${project.title} preview`;
+      els.modalPreviewWrap.classList.remove("hidden");
+    } else {
+      els.modalPreviewImg.removeAttribute("src");
+      els.modalPreviewWrap.classList.add("hidden");
+    }
     els.modalHighlights.innerHTML = (project.highlights || [])
       .map((item) => `<li>${escapeHtml(item)}</li>`)
       .join("");
