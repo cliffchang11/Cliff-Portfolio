@@ -191,8 +191,8 @@ window.PROJECTS_DATA = [
     status: "Live",
     visibility: "public",
     featured: true,
-    icon: "🐶",
-    logo: "assets/logos/accountbook.png",
+    icon: "🦫",
+    logo: "assets/logos/ourdays-public.png",
     summary: "開放一般使用者體驗的共同記帳、分攤結算與生活行事曆應用（Firebase 雲端同步與獨立公開版架構）。",
     highlights: [
       "支援多帳本共同消費分攤計算與月度收支統計",
