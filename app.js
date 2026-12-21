@@ -9,7 +9,7 @@
     category: "all",
     query: "",
     unlocked: sessionStorage.getItem(SESSION_UNLOCK_KEY) === "true",
-    theme: localStorage.getItem(THEME_KEY) || "dark",
+    theme: localStorage.getItem(THEME_KEY) || "light",
     activeProjectId: null
   };
 
