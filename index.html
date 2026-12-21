@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cliff Chang — 個人作品集與專案總覽</title>
+  <meta name="description" content="Cliff Chang 的開發作品集：涵蓋全端網頁、AI 工作流、企業系統、自動化腳本與工具應用。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#" class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-name">Cliff.dev</span>
+      </a>
+      <div class="topbar-actions">
+        <button id="unlockBtn" class="btn-pill" type="button" aria-label="切換本人解鎖模式">
+          <span id="unlockIcon">🔒</span>
+          <span id="unlockLabel">訪客模式</span>
+        </button>
+        <button id="themeBtn" class="btn-icon" type="button" aria-label="切換深淺色主題" title="切換深／淺主題">
+          <span id="themeIcon">☀️</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-badge">PORTFOLIO &amp; PROJECT HUB</div>
+      <h1 id="heroTitle" class="hero-title">Cliff Chang</h1>
+      <p id="heroTagline" class="hero-tagline"></p>
+      <p id="heroBio" class="hero-bio"></p>
+
+      <div class="stats-grid" id="statsGrid">
+        <div class="stat-card">
+          <span class="stat-value" id="statTotal">0</span>
+          <span class="stat-label">收錄作品</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="statLive">0</span>
+          <span class="stat-label">已上線網站</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="statCategories">0</span>
+          <span class="stat-label">涵蓋領域</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="statMode">訪客</span>
+          <span class="stat-label">目前瀏覽權限</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="作品篩選與搜尋">
+      <div class="filter-tabs" id="filterTabs" role="tablist"></div>
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="搜尋作品名稱、技術標籤（例如 React, Python, Firebase）..."
+          autocomplete="off"
+        />
+      </div>
+    </section>
+
+    <section class="projects-section">
+      <div id="projectsGrid" class="projects-grid"></div>
+      <div id="emptyState" class="empty-state hidden">
+        <p class="empty-title">找不到符合條件的作品</p>
+        <p class="empty-desc">試試看清除搜尋關鍵字或切換其他分類。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 Cliff Chang · Built with Vanilla HTML/CSS/JS &amp; Hosted on Vercel</span>
+      <span id="footerModeHint" class="footer-hint">目前為訪客模式：私人與內部系統連結已隱藏</span>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div id="detailModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button id="closeDetailModal" class="modal-close" type="button" aria-label="關閉詳情">✕</button>
+      <div class="modal-header">
+        <span id="modalIcon" class="modal-icon"></span>
+        <div>
+          <div class="modal-badges" id="modalBadges"></div>
+          <h2 id="modalTitle" class="modal-title"></h2>
+          <p id="modalSubtitle" class="modal-subtitle"></p>
+        </div>
+      </div>
+      <p id="modalSummary" class="modal-summary"></p>
+      <div class="modal-section">
+        <h3>架構亮點與解決問題</h3>
+        <ul id="modalHighlights" class="modal-highlights"></ul>
+      </div>
+      <div class="modal-section">
+        <h3>技術棧</h3>
+        <div id="modalTech" class="tech-list"></div>
+      </div>
+      <div id="modalActions" class="modal-actions"></div>
+    </div>
+  </div>
+
+  <!-- Unlock Password Modal -->
+  <div id="unlockModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="unlockModalTitle">
+    <div class="modal-card modal-card-sm">
+      <button id="closeUnlockModal" class="modal-close" type="button" aria-label="關閉解鎖視窗">✕</button>
+      <h2 id="unlockModalTitle" class="modal-title">本人模式解鎖</h2>
+      <p class="modal-subtitle">輸入密碼以顯示私人與公司內部系統的直連網址（僅於目前分頁有效）。</p>
+      <form id="unlockForm" class="unlock-form">
+        <input
+          id="unlockPasswordInput"
+          type="password"
+          placeholder="請輸入解鎖密碼"
+          autocomplete="current-password"
+          required
+        />
+        <p id="unlockError" class="unlock-error hidden">密碼錯誤，請再試一次。</p>
+        <button type="submit" class="btn-primary">解鎖完整連結</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="projects.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
